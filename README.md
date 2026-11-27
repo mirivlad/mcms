@@ -191,3 +191,9 @@ with those components. External modules and themes may use their own licenses.
 ### Standalone / shared-hosting support
 
 Use the full ZIP from GitHub Releases and follow the [Russian](docs/guide/ru/installation.md) or [English](docs/guide/en/installation.md) instructions. Composer dependencies, CSS/JS and manuals are bundled. An embedded installer sets up a fresh MySQL database, and private Core data remains outside `public_html`. See the [hosting requirements and limits](docs/SHARED_HOSTING.md), especially PHP quotas and recovery compatibility.
+
+## Поддержать разработчика / Support development
+
+Если проект оказался полезен, вы можете добровольно поддержать его развитие. / If this project is useful to you, you can voluntarily support its development.
+
+[![Угостить разработчика кофе / Buy me a coffee](https://img.shields.io/badge/Support-Buy%20me%20a%20coffee-7055a5?style=flat-square&logo=buymeacoffee&logoColor=white)](https://mirv.top/support/)
