@@ -8,6 +8,7 @@ installable themes, and no required external service.
 [![Clean install](https://github.com/mirivlad/mcms/actions/workflows/clean-install.yml/badge.svg?branch=main)](https://github.com/mirivlad/mcms/actions/workflows/clean-install.yml)
 [![Latest release](https://img.shields.io/github/v/release/mirivlad/mcms)](https://github.com/mirivlad/mcms/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Угостить разработчика кофе / Buy me a coffee](https://img.shields.io/badge/Support-Buy%20me%20a%20coffee-7055a5?style=flat-square&logo=buymeacoffee&logoColor=white)](https://mirv.top/support/)
 
 **[Project website](https://mirv.top/public_projects/mcms/)** ·
 **[Releases & downloads](https://github.com/mirivlad/mcms/releases/latest)** ·
@@ -196,4 +197,4 @@ Use the full ZIP from GitHub Releases and follow the [Russian](docs/guide/ru/ins
 
 Если проект оказался полезен, вы можете добровольно поддержать его развитие. / If this project is useful to you, you can voluntarily support its development.
 
-[![Угостить разработчика кофе / Buy me a coffee](https://img.shields.io/badge/Support-Buy%20me%20a%20coffee-7055a5?style=flat-square&logo=buymeacoffee&logoColor=white)](https://mirv.top/support/)
+[Страница поддержки / Support page](https://mirv.top/support/)
