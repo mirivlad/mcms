@@ -12,7 +12,9 @@ Sign in at `/login`, then open `/admin`. The superadmin manages configuration, a
 
 **Portainer Git Stack:** open the existing Stack and use its Git pull/redeploy action (the name varies by Portainer version). Pull `main` and rebuild `app`, `web` and `updater`. In the normal `portainer-stack.yml` these are **built from Git**, not fetched as `mcms:dev`. Check new images, MariaDB health, startup logs and login. The `app` entrypoint applies applicable migrations.
 
-**Compose:** from the existing checkout run `git pull --ff-only` followed by `docker compose up -d --build`. Preserve the original Compose configuration and a known-good image/tag.
+**Compose (development build):** from the existing checkout run `git pull --ff-only` followed by `docker compose up -d --build`. Preserve the original Compose configuration and a known-good image/tag.
+
+**Arcane / ready-image Compose:** back up and download the site, then use `compose.deploy.yaml`. Set `MCMS_IMAGE_TAG` to the target `vX.Y.Z` (or keep `stable`/`latest`), run Arcane **Project Pull** and **Project Redeploy**, or manually run `docker compose -f compose.deploy.yaml pull app updater web` followed by `docker compose -f compose.deploy.yaml up -d`. Never remove volumes; see [Arcane deployment](arcane.md).
 
 **Full Portainer auto-update setup:** [fresh installation, existing Stack conversion, API key, Stack/Environment IDs and verification](portainer-auto-updates.md).
 

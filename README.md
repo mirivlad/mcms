@@ -39,7 +39,7 @@ the current interface has since evolved.*
 - **Русское руководство:** [установка и администрирование](docs/guide/ru/README.md).
 - **English guide:** [installation and administration](docs/guide/en/README.md).
 - **Standalone hosting:** download the complete shared-hosting ZIP from [Releases](https://github.com/mirivlad/mcms/releases), not GitHub's source ZIP. PHP 8.2+, a supported PHP web server and MySQL/MariaDB are required; private code must be outside DocumentRoot.
-- **Docker / Portainer:** Git stack uses `portainer-stack.yml`, with source-built app/web/updater and persistent volumes. For hands-off Core patch updates with published GHCR images, see the [English](docs/guide/en/portainer-auto-updates.md) or [Russian](docs/guide/ru/portainer-auto-updates.md) Portainer setup guide.
+- **Docker / Portainer / Arcane:** `compose.yaml` builds locally for development; the standard deployment stack `compose.deploy.yaml` uses published GHCR images for app/updater/web with persistent volumes. Read the [English](docs/guide/en/arcane.md) or [Russian](docs/guide/ru/arcane.md) Arcane/manual update guide. Portainer Git stacks use `portainer-stack.yml`; for hands-off Core patch updates with published GHCR images, see the [English](docs/guide/en/portainer-auto-updates.md) or [Russian](docs/guide/ru/portainer-auto-updates.md) Portainer setup guide.
 
 ## Core stack
 
@@ -52,7 +52,7 @@ the current interface has since evolved.*
 - nginx + PHP-FPM;
 - Bootstrap 5.3.8 for the default public UI;
 - Tabler 1.6.1 for the administration shell;
-- Docker Compose / Portainer deployment.
+- Docker Compose / Portainer / Arcane deployment.
 
 ## Core responsibilities
 
@@ -158,8 +158,9 @@ auto-updates independently. All switches are **off by default**. A small
 unprivileged updater Compose service checks packages periodically; no host cron,
 Docker socket mount or external update service is required. Core patch releases
 require portainer-release-stack.yml, GitHub Release images and an explicitly
-configured HTTPS Portainer API integration. Module migrations and dependent-module
-shutdowns remain manual. Read [docs/UPDATES.md](docs/UPDATES.md) before enabling.
+configured HTTPS Portainer API integration. Manual ready-image deployments
+(Arcane or Docker Compose) use `compose.deploy.yaml` and published GHCR tags.
+Module migrations and dependent-module shutdowns remain manual. Read [docs/UPDATES.md](docs/UPDATES.md) before enabling.
 
 ## Backups
 

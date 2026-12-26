@@ -15,18 +15,35 @@ Third-party themes can be added from Themes → Install theme ZIP. Preserve the
 
 ## Docker Compose / Portainer flow
 
-Copy the environment template:
+Deployment modes:
+
+- **Development:** `compose.yaml` builds `app`, `updater` and `web` from the
+  local source tree.
+- **Standard deployment / Arcane:** `compose.deploy.yaml` uses published GHCR
+  images for `app`, `updater` and `web` and preserves the same environment
+  variables, volumes, ports and startup migrations. See
+  [English](guide/en/arcane.md) or [Russian](guide/ru/arcane.md) for clean
+  installation, Arcane **Project Pull/Redeploy** and manual updates.
+- **Portainer:** `portainer-stack.yml` builds from Git;
+  `portainer-release-stack.yml` uses GHCR images and supports optional Core
+  auto-updates through the Portainer API.
+
+For local development, copy the environment template:
 
 ```bash
 cp .env.example .env
 ```
 
 Set unique database passwords, the public base URL and mail settings, then start
-the stack:
+the source-built stack:
 
 ```bash
 docker compose up -d --build
 ```
+
+For a ready-image deployment use `compose.deploy.yaml` with `MCMS_IMAGE_TAG`
+set to `stable`, `latest` or an immutable `vX.Y.Z` tag. Never mix the two
+Compose projects on the same volumes, and never delete volumes during an update.
 
 The application container runs:
 

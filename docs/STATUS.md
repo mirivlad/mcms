@@ -1,6 +1,6 @@
 # mCMS — current status
 
-Last reviewed: **2026-10-18**, branch `main`. Core version in `src/Core/Version.php`: **0.1.10**.
+Last reviewed: **2026-12-26**, branch `main`. Core version in `src/Core/Version.php`: **0.1.10**.
 
 This describes the current source tree, **not necessarily the exact contents of the
 latest published release ZIP/image**. For released artifacts and their changes see
@@ -10,7 +10,7 @@ Historical work checkpoints are preserved in
 
 ## Distribution and installation
 
-- Docker Compose / Portainer using persistent database, module, theme and backup volumes.
+- Docker Compose / Portainer / Arcane using persistent database, module, theme and backup volumes; `compose.deploy.yaml` pulls published GHCR images for standard deployment while `compose.yaml` keeps local source builds for development.
 - Standalone/shared hosting with PHP 8.2+ declared in Composer and the installer
   guide; PHP 8.4 is the Docker image target. See compatibility CI results before
   treating every lower PHP version as independently verified.
@@ -41,12 +41,13 @@ Historical work checkpoints are preserved in
 ## Verification
 
 - `.github/workflows/ci.yml`: Composer validation, PHP lint, PHPUnit, UI/script
-  checks, route/bootstrap checks and Compose/security contract validations.
+  checks, route/bootstrap checks, Docker image builds, and Compose/security
+  contract validations for development, Portainer and ready-image deployment stacks.
 - `.github/workflows/clean-install.yml`: end-to-end clean Docker installation,
   module and browser-facing workflows, backups and recovery smoke tests.
 - CI status must be read **live** from [GitHub Actions](https://github.com/mirivlad/mcms/actions);
   old successful or failed checkpoints do not describe its current health.
-- The repository also publishes release bundles and container images on release tags.
+- The repository also publishes release bundles and versioned container images on stable release tags (`stable`/`latest` only for stable releases; preview tags stay isolated).
 - See [verification guidance](VERIFICATION.md) for local deployment/recovery tests.
 
 ## Known boundaries

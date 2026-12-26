@@ -26,7 +26,9 @@ The automatic updater accepts compatible versions **only if** there are no new/m
 
 ## Core image updates — Portainer setup
 
-Normal `portainer-stack.yml` builds from Git and does not automatically update the Core when a new Git commit appears. For published stable releases, deploy a Git-backed Portainer **Docker Standalone** stack with `portainer-release-stack.yml`. This uses `ghcr.io/mirivlad/mcms-app:stable` and `ghcr.io/mirivlad/mcms-web:stable` images instead of building from Git. GHCR packages must be publicly readable or the Docker environment must be logged in to GHCR.
+Normal `portainer-stack.yml` builds from Git and does not automatically update the Core when a new Git commit appears. For published stable releases, deploy a Git-backed Portainer **Docker Standalone** stack with `portainer-release-stack.yml`. This uses `ghcr.io/mirivlad/mcms-app:stable` and `ghcr.io/mirivlad/mcms-web:stable` images instead of building from Git. GHCR packages must be publicly readable or the Docker environment must be logged in to GHCR. Stable releases also publish `latest`; preview tags never update `stable` or `latest`.
+
+For **manual GHCR image deployment** with Arcane or plain Docker Compose, use `compose.deploy.yaml` and the [English](guide/en/arcane.md) or [Russian](guide/ru/arcane.md) guide. Install or update by pulling the `app`, `updater` and `web` images and redeploying with the same project name and volumes; the `app` entrypoint applies migrations automatically. This is a manual update flow and does not require Portainer credentials.
 
 1. Release maintainer: publish a GitHub Release tagged `v<Core\Version::VERSION>` (for example `v0.1.9`). The `publish-release.yml` tag workflow builds versioned plus stable app/web images and uploads `mcms-images-ready.json` **only after both images build successfully**. The Core updater ignores a release without this ready asset.
 2. In Portainer, configure the Git stack to reference `main` and Compose path `portainer-release-stack.yml`. Turn off competing GitOps polling/forced redeploy (the update worker, not arbitrary Git commits, must decide when to redeploy). Set `MCMS_IMAGE_TAG=stable` explicitly in the stack environment.
@@ -46,6 +48,7 @@ Run `php spark mcms:updates:run` in an application/worker CLI to execute a singl
 MCMS_DB_PASSWORD=test MCMS_DB_ROOT_PASSWORD=test docker compose config -q
 MCMS_DB_PASSWORD=test MCMS_DB_ROOT_PASSWORD=test docker compose -f portainer-stack.yml config -q
 MCMS_DB_PASSWORD=test MCMS_DB_ROOT_PASSWORD=test docker compose -f portainer-release-stack.yml config -q
+MCMS_DB_PASSWORD=test MCMS_DB_ROOT_PASSWORD=test docker compose -f compose.deploy.yaml config -q
 ```
 
 ## Recovery

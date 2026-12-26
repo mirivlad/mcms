@@ -224,11 +224,13 @@ def verify():
         report['git_commit'] = run(['git', 'rev-parse', 'HEAD']).strip()
         report['working_tree'] = run(['git', 'status', '--porcelain']).splitlines()
         run(['docker', 'version', '--format', '{{.Server.Version}}'])
-        for model in ['compose.yaml', 'portainer-stack.yml']:
+        for model in ['compose.yaml', 'portainer-stack.yml', 'compose.deploy.yaml', 'portainer-release-stack.yml']:
             config = run(['docker', 'compose', '--env-file', str(env_file), '-f', str(ROOT / model),
                           'config', '--format', 'json'], binary=True)
             # Do not write resolved configuration (database credentials) to logs.
             run([sys.executable, str(SCRIPTS / 'storage-contract-check.py')], input=config, binary=True)
+            if model == 'compose.deploy.yaml':
+                run([sys.executable, str(SCRIPTS / 'deployment-compose-check.py')], input=config, binary=True)
     with step('Build and install isolated source stack'):
         started.append(source)
         compose(source, 'up', '-d', '--build', 'db', 'app', 'web', timeout=900)

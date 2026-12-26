@@ -6,6 +6,12 @@
 
 **Необходимы:** Docker + Compose либо Portainer с Docker Standalone; домен, HTTPS reverse proxy и место на диске. MariaDB уже входит в Stack. Репозиторий: [mirivlad/mcms](https://github.com/mirivlad/mcms). Порт по умолчанию: 127.0.0.1:8188.
 
+### Режимы развёртывания
+
+- **Разработка:** `compose.yaml` собирает `app`, `updater` и `web` из исходников (`docker compose up -d --build`).
+- **Штатный deployment / Arcane:** `compose.deploy.yaml` использует опубликованные образы GHCR и сохраняет переменные окружения, тома, порты и миграции при запуске. См. [Arcane и обновление готовых образов](arcane.md).
+- **Portainer Git Stack:** `portainer-stack.yml` собирает образы из Git. Для релизных образов и автоматического обновления Core используйте `portainer-release-stack.yml` по [руководству Portainer](portainer-auto-updates.md).
+
 ### Portainer
 
 **Рекомендуемый режим для автоматических обновлений ядра:** [пошаговая настройка релизного Stack и Portainer API](portainer-auto-updates.md). При обычном `portainer-stack.yml` Core обновляется только через ручной Git Re-pull/Redeploy.
@@ -30,7 +36,7 @@ docker compose ps
 docker compose logs --tail=100 app web db
 ```
 
-Настройка reverse proxy и мастер `/install` — те же. Образы можно получать из GHCR через `portainer-release-stack.yml`, если вы сознательно переходите на режим опубликованных release images; **не создавайте второй Stack на тех же томах**.
+Настройка reverse proxy и мастер `/install` — те же. Для deployment на готовых образах без локальной сборки используйте `compose.deploy.yaml` (см. [Arcane и обновление готовых образов](arcane.md)). `portainer-release-stack.yml` — отдельный расширенный режим релизных образов GHCR и автообновления Core; **не создавайте второй Stack на тех же томах**.
 
 ### Данные и тома
 

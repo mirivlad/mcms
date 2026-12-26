@@ -8,7 +8,8 @@
 | HTTP 404 для красивых URL | Apache `mod_rewrite` и AllowOverride, наличие `.htaccess`; в Portainer проверьте внешний reverse proxy. |
 | Установщик не соединяется с БД | Хост/порт MySQL, имя БД, права CREATE/ALTER, статус MariaDB. Не пересоздавайте БД действующего сайта. |
 | После Re-pull: «pull access denied for mcms» | Обновите `portainer-stack.yml`: `app`, `web`, `updater` должны собираться из Git (`build`), а не `docker pull mcms:dev`. |
-| Ничего не изменилось после redeploy | Проверьте ветку `main`, путь Compose, сборку новых образов, их ID, логи `app`. |
+| Ошибка pull в Arcane или GHCR | Используйте `compose.deploy.yaml` с образами GHCR `mcms-app`/`mcms-web`; проверьте `MCMS_IMAGE_TAG`, доступ к registry и тег опубликованного релиза. Не переключайте проект на файл локальной сборки на тех же томах. |
+| Ничего не изменилось после redeploy | Проверьте ветку `main`, путь Compose, сборку новых образов, их ID, логи `app`. Для `compose.deploy.yaml` проверьте `MCMS_IMAGE_TAG` и выполните в Arcane **Project Pull**, затем **Project Redeploy**. |
 | Не открываются изображения | Состояние Media, `modules_data`, PHP/Apache маршрут либо read-only volume для nginx, права на файлы, корректность URL. |
 | Не приходит почта | Проверьте SMTP-параметры, TLS, разрешение исходящих подключений у хостинга, SPF/DKIM и почтовые логи. |
 | Модуль не устанавливается | Совместимость, зависимости, ZIP-манифест, наличие места/прав; при обновлении отключите модуль заранее. |

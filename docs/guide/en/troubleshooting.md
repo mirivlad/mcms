@@ -8,7 +8,8 @@
 | Friendly URLs return 404 | Apache `mod_rewrite`, `AllowOverride` and `.htaccess`; in Docker inspect reverse proxy configuration. |
 | Installer cannot connect to database | MySQL hostname/port, credentials, CREATE/ALTER privileges, MariaDB health. Never wipe an installed site's DB to retry. |
 | Portainer: “pull access denied for mcms” | Update `portainer-stack.yml`: `app`, `web`, `updater` are **built** from Git, not pulled from Docker Hub as `mcms:dev`. |
-| Redeploy shows old UI | Verify Git branch `main`, Compose path, image rebuild, new container image ID and startup logs. |
+| Arcane or GHCR pull fails | Use `compose.deploy.yaml` with GHCR `mcms-app`/`mcms-web` images; check `MCMS_IMAGE_TAG`, registry access and the published release tag. Do not switch the project back to a source-built file on the same volumes. |
+| Redeploy shows old UI | Verify Git branch `main`, Compose path, image rebuild, new container image ID and startup logs. For `compose.deploy.yaml`, check `MCMS_IMAGE_TAG` and run Arcane **Project Pull** before **Project Redeploy**. |
 | Media images missing | Enable Media, check `modules_data`, nginx read-only volume or Apache/PHP route, file permissions and actual URL. |
 | Mail not delivered | SMTP relay hostname/port/auth/TLS, host egress restrictions, SPF/DKIM and mail logs. |
 | Module will not install/update | Core constraints, dependencies, trusted ZIP integrity, storage rights and space; disable before updates. |

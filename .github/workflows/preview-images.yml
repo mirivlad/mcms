@@ -1,5 +1,7 @@
 name: Publish mCMS preview Docker images
 
+# Preview tags publish versioned preview images only. 'stable' and 'latest'
+# are reserved for stable releases in publish-release.yml/release-images.yml.
 on:
   push:
     tags:

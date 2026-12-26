@@ -6,6 +6,12 @@
 
 **You need:** Docker + Compose or Portainer with a Docker Standalone endpoint, a domain and HTTPS reverse proxy. The stack bundles MariaDB. Repository: [mirivlad/mcms](https://github.com/mirivlad/mcms). Default bind address/port: 127.0.0.1:8188.
 
+### Deployment modes
+
+- **Development:** `compose.yaml` builds `app`, `updater` and `web` from source. Use it with `docker compose up -d --build`.
+- **Standard deployment / Arcane:** `compose.deploy.yaml` pulls published GHCR images and keeps the same environment variables, volumes, ports and startup migrations. See [Arcane and ready-image updates](arcane.md).
+- **Portainer Git Stack:** `portainer-stack.yml` builds from Git. For published release images and optional automatic Core updates use `portainer-release-stack.yml` in the [Portainer guide](portainer-auto-updates.md).
+
 ### Portainer Git Stack
 
 **For automatic Core updates:** follow [the release-image Stack and Portainer API setup guide](portainer-auto-updates.md). The standard `portainer-stack.yml` requires manual Git Re-pull/Redeploy for Core updates.
@@ -30,7 +36,7 @@ docker compose ps
 docker compose logs --tail=100 app web db
 ```
 
-Use the same reverse proxy and `/install` wizard as above. `portainer-release-stack.yml` is a separate advanced mode for GHCR release images: **never create a second stack sharing production data volumes**.
+Use the same reverse proxy and `/install` wizard as above. For a ready-image deployment without building source locally, use `compose.deploy.yaml` (see [Arcane and ready-image updates](arcane.md)). `portainer-release-stack.yml` is a separate advanced mode for GHCR release images and automatic Core updates: **never create a second stack sharing production data volumes**.
 
 ### Persistent data
 

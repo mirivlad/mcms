@@ -12,7 +12,9 @@
 
 **Git Stack:** в Portainer зайдите в нужный Stack → Git / Pull and redeploy (названия кнопок зависят от версии). Обновите `main`, включите пересборку `app`, `web`, `updater`. В обычном `portainer-stack.yml` эти три образа **собираются** из репозитория, а не загружаются под именем `mcms:dev`. После деплоя проверьте `app`/MariaDB health, логи и вход в админку; при старте `app` автоматически применяются миграции.
 
-**Compose:** `git pull --ff-only`, затем `docker compose up -d --build` в каталоге Stack. Держите копию исходных конфигураций и соответствующие старые образы/теги на случай отката.
+**Compose (сборка для разработки):** `git pull --ff-only`, затем `docker compose up -d --build` в каталоге Stack. Держите копию исходных конфигураций и соответствующие старые образы/теги на случай отката.
+
+**Arcane / готовые образы Compose:** создайте и скачайте резервную копию сайта, затем используйте `compose.deploy.yaml`. Установите `MCMS_IMAGE_TAG` в целевой `vX.Y.Z` (или оставьте `stable`/`latest`), выполните в Arcane **Project Pull** и **Project Redeploy**, либо вручную `docker compose -f compose.deploy.yaml pull app updater web` и `docker compose -f compose.deploy.yaml up -d`. Не удаляйте тома; см. [развёртывание через Arcane](arcane.md).
 
 **Подробная настройка автообновления через Portainer:** [от новой установки до получения API-ключа, ID окружения и перехода существующего Stack](portainer-auto-updates.md).
 

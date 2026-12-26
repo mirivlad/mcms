@@ -58,10 +58,36 @@ jobs:
         run: |
           docker compose config -q
           docker compose -f portainer-stack.yml config -q
+          docker compose -f portainer-release-stack.yml config -q
+          docker compose -f compose.deploy.yaml config -q
           docker compose config --format json | python3 .github/scripts/storage-contract-check.py
           docker compose -f portainer-stack.yml config --format json | python3 .github/scripts/storage-contract-check.py
+          docker compose -f portainer-release-stack.yml config --format json | python3 .github/scripts/storage-contract-check.py
+          docker compose -f compose.deploy.yaml config --format json | python3 .github/scripts/storage-contract-check.py
+          docker compose -f compose.deploy.yaml config --format json | python3 .github/scripts/deployment-compose-check.py
           # Portainer pulls Git stacks before building. The build-only app,
           # web and updater must NEVER be resolved as images from Docker Hub,
           # even when Portainer requests a forced pull.
           docker compose -f portainer-stack.yml pull --dry-run --policy always app web updater
+
+  images:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build application and updater image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/app/Dockerfile
+          push: false
+          tags: mcms-ci-app:test
+      - name: Build web image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/nginx/Dockerfile
+          push: false
+          tags: mcms-ci-web:test
 

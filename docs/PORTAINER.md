@@ -190,6 +190,10 @@ For a step-by-step operator guide, including the Portainer API token,
 Stack/Environment IDs, MariaDB digest pinning, and safe existing-stack conversion:
 [English](guide/en/portainer-auto-updates.md) · [Русский](guide/ru/portainer-auto-updates.md).
 
+For a **standard manual GHCR deployment** (Arcane or plain Docker Compose)
+use `compose.deploy.yaml` and see the [English](guide/en/arcane.md) or
+[Russian](guide/ru/arcane.md) guide.
+
 For **Core image** auto-updates, migrate the existing Portainer Git Stack
 carefully to portainer-release-stack.yml, preserving its stack name,
 environment and volume names. Do not create a second stack on the same database

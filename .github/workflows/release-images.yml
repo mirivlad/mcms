@@ -38,6 +38,7 @@ jobs:
           tags: |
             ghcr.io/mirivlad/mcms-app:${{ github.event.release.tag_name }}
             ghcr.io/mirivlad/mcms-app:stable
+            ghcr.io/mirivlad/mcms-app:latest
       - name: Build/publish nginx image
         uses: docker/build-push-action@v6
         with:
@@ -47,6 +48,7 @@ jobs:
           tags: |
             ghcr.io/mirivlad/mcms-web:${{ github.event.release.tag_name }}
             ghcr.io/mirivlad/mcms-web:stable
+            ghcr.io/mirivlad/mcms-web:latest
       - name: Mark both release images as published
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

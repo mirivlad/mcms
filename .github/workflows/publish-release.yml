@@ -66,7 +66,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish versioned and stable application images
+      - name: Publish versioned, stable and latest application images
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -75,7 +75,8 @@ jobs:
           tags: |
             ghcr.io/mirivlad/mcms-app:${{ github.ref_name }}
             ghcr.io/mirivlad/mcms-app:stable
-      - name: Publish versioned and stable nginx images
+            ghcr.io/mirivlad/mcms-app:latest
+      - name: Publish versioned, stable and latest nginx images
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -84,6 +85,7 @@ jobs:
           tags: |
             ghcr.io/mirivlad/mcms-web:${{ github.ref_name }}
             ghcr.io/mirivlad/mcms-web:stable
+            ghcr.io/mirivlad/mcms-web:latest
       - name: Mark both images ready in the published release
         env:
           GH_TOKEN: ${{ github.token }}

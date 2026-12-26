@@ -23,8 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify unified storage mounts
-        run: docker compose config --format json | python3 .github/scripts/storage-contract-check.py
+      - name: Verify unified storage mounts and deployment model
+        run: |
+          docker compose config --format json | python3 .github/scripts/storage-contract-check.py
+          docker compose -f compose.deploy.yaml config --format json | python3 .github/scripts/storage-contract-check.py
+          docker compose -f compose.deploy.yaml config --format json | python3 .github/scripts/deployment-compose-check.py
 
       - name: Build and start a clean stack
         run: docker compose up -d --build db app web

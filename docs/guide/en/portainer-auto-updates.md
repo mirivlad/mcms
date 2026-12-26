@@ -11,7 +11,7 @@ For **Portainer CE with a Docker Standalone environment**. This guide covers bot
 | Build from Git | `portainer-stack.yml` | Operator performs Git Re-pull/Redeploy with image rebuild; Core is not self-updating |
 | Versioned GHCR releases | `portainer-release-stack.yml` | When the API is configured, `mcms-updater` checks published GitHub Releases, creates a backup and requests a Portainer Git redeploy |
 
-The release stack runs public images `ghcr.io/mirivlad/mcms-app:stable` and `ghcr.io/mirivlad/mcms-web:stable`. Check the [official releases](https://github.com/mirivlad/mcms/releases) and the `mcms-images-ready.json` release asset first. Commits to `main` are **not** automatically stable releases.
+The release stack runs public images `ghcr.io/mirivlad/mcms-app:stable` and `ghcr.io/mirivlad/mcms-web:stable`. Stable releases also publish `latest`; preview tags never update `stable` or `latest`. Check the [official releases](https://github.com/mirivlad/mcms/releases) and the `mcms-images-ready.json` release asset first. Commits to `main` are **not** automatically stable releases. For manual Arcane/Compose updates see [the Arcane guide](arcane.md).
 
 Automatic Core updates support only **newer stable patch versions in the same major/minor series** (for example, 0.1.9 → 0.1.10). Moving from 0.1.x to 0.2.0 and guaranteed automatic rollback after failed deployment are outside this workflow.
 

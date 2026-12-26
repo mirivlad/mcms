@@ -11,7 +11,7 @@
 | Git-сборка | `portainer-stack.yml` | Администратор выполняет Git Re-pull/Redeploy с пересборкой образов; сам Core не обновляется |
 | Релизные образы GHCR | `portainer-release-stack.yml` | При настроенном Portainer API компонент `mcms-updater` проверяет выпущенные GitHub Releases, создаёт резервную копию и запрашивает redeploy |
 
-Для второго варианта `app`, `web` и `updater` используют публичные образы `ghcr.io/mirivlad/mcms-app:stable` и `ghcr.io/mirivlad/mcms-web:stable`. Сначала проверьте [официальные релизы](https://github.com/mirivlad/mcms/releases) и наличие `mcms-images-ready.json` у нужного релиза. Событие публикации кода в `main` само по себе не означает, что готов новый стабильный релиз.
+Для второго варианта `app`, `web` и `updater` используют публичные образы `ghcr.io/mirivlad/mcms-app:stable` и `ghcr.io/mirivlad/mcms-web:stable`. Стабильные релизы также публикуют `latest`; preview-теги никогда не меняют `stable` и `latest`. Сначала проверьте [официальные релизы](https://github.com/mirivlad/mcms/releases) и наличие `mcms-images-ready.json` у нужного релиза. Событие публикации кода в `main` само по себе не означает, что готов новый стабильный релиз. Для ручного обновления через Arcane/Compose см. [руководство Arcane](arcane.md).
 
 **Ограничение:** автоматически устанавливаются только новые стабильные **патч-версии того же major/minor** (например, 0.1.9 → 0.1.10). Переход 0.1.x → 0.2.0 и автоматический откат после неудачного redeploy не поддерживаются.
 
