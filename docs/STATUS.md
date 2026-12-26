@@ -1,6 +1,6 @@
 # mCMS — current status
 
-Last reviewed: **2026-12-26**, branch `main`. Core version in `src/Core/Version.php`: **0.1.10**.
+Last reviewed: **2026-12-26**, branch `main`. Core version in `src/Core/Version.php`: **0.2.0**.
 
 This describes the current source tree, **not necessarily the exact contents of the
 latest published release ZIP/image**. For released artifacts and their changes see
