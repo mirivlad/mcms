@@ -1,4 +1,4 @@
-# mCMS 0.2.0 — administration and ready-image deployment
+# mCMS 0.1.12 — administration and ready-image deployment
 
 ## Changes
 
@@ -11,4 +11,4 @@
 
 ## Upgrade
 
-Back up the site and database before upgrading. This minor release includes database migrations; use a manual Core upgrade, not the same-series automatic patch updater. For Docker use compose.deploy.yaml with existing environment and persistent volumes, and pull both app and web images before redeployment. For shared hosting use the verified release ZIP and SHA256SUMS. Keep the previous images and backup for recovery.
+Back up the site and database before upgrading. This release includes database migrations; back up and verify the site after updating. For Docker use compose.deploy.yaml with existing environment and persistent volumes, and pull both app and web images before redeployment. For shared hosting use the verified release ZIP and SHA256SUMS. Keep the previous images and backup for recovery.

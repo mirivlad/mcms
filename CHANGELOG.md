@@ -10,11 +10,11 @@ for detailed engineering history see
 Changes on `main` after the last release are not part of the already published
 tagged release until the next release is cut.
 
-## [0.2.0] — 2026-12-26
+## [0.1.12] — 2026-12-26
 
 - User administration and drag-and-drop ordering improvements.
 - Ready-image Docker deployment and bilingual Arcane guides.
-- See [release notes](docs/RELEASE_0.2.0.md) for upgrade instructions.
+- See [release notes](docs/RELEASE_0.1.12.md) for upgrade instructions.
 
 ## [0.1.11] — 2026-10-23
 
@@ -38,7 +38,7 @@ installers and recovery) are preserved in the
 [GitHub Releases](https://github.com/mirivlad/mcms/releases) for exact
 versioned artifacts rather than treating checkpoints as release notes.
 
-[Unreleased]: https://github.com/mirivlad/mcms/compare/v0.2.0...main
+[Unreleased]: https://github.com/mirivlad/mcms/compare/v0.1.12...main
 [0.1.10]: https://github.com/mirivlad/mcms/releases/tag/v0.1.10
-[0.2.0]: https://github.com/mirivlad/mcms/releases/tag/v0.2.0
+[0.1.12]: https://github.com/mirivlad/mcms/releases/tag/v0.1.12
 [0.1.11]: https://github.com/mirivlad/mcms/releases/tag/v0.1.11

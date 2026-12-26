@@ -17,7 +17,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: curl, gd, intl, mbstring, mysqli, pdo_mysql, zip
+          extensions: curl, gd, intl, mbstring, mysqli, pdo_mysql, sqlite3, exif, zip
           tools: composer:v2
       - uses: actions/setup-node@v4
         with:
