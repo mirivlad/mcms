@@ -82,6 +82,8 @@ jobs:
           context: .
           file: docker/app/Dockerfile
           push: false
+          load: true
+          pull: true
           tags: mcms-ci-app:test
       - name: Build web image
         uses: docker/build-push-action@v6
@@ -89,5 +91,33 @@ jobs:
           context: .
           file: docker/nginx/Dockerfile
           push: false
+          load: true
+          pull: true
           tags: mcms-ci-web:test
+      # Final-image security gate: fail on fixable CRITICAL/HIGH findings in
+      # OS packages and bundled Composer dependencies. Unfixed findings are
+      # reviewed and recorded in docs/SECURITY_AUDIT_2026-12-30.md; only
+      # vulnerabilities without a fixed package version are excluded here.
+      - name: Scan final application image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: v0.77.0
+          scan-type: image
+          image-ref: mcms-ci-app:test
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table
+      - name: Scan final web image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: v0.77.0
+          scan-type: image
+          image-ref: mcms-ci-web:test
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table
 

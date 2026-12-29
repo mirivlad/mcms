@@ -30,6 +30,8 @@ RUN set -eux; \
 
 FROM nginx:stable-alpine
 
+RUN apk upgrade --no-cache
+
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY public/ /var/www/html/public/
 COPY --from=ui /out/ /var/www/html/public/assets/vendor/

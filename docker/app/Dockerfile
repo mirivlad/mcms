@@ -1,4 +1,4 @@
-FROM php:8.4.27-fpm-bookworm
+FROM php:8.4.29-fpm-bookworm
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -8,8 +8,8 @@ RUN apt-get update \
     && docker-php-ext-install -j"$(nproc)" curl dom exif gd intl mbstring mysqli opcache pdo_mysql simplexml xml xmlreader xmlwriter zip \
     && rm -rf /var/lib/apt/lists/*
 
-# PHP2Shell: reject pre-8.4.27 runtimes in future development images.
-RUN php -r 'exit(version_compare(PHP_VERSION, "8.4.27", ">=") ? 0 : 1);'
+# Reject known-vulnerable PHP development runtimes.
+RUN php -r 'exit(version_compare(PHP_VERSION, "8.4.29", ">=") ? 0 : 1);'
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 

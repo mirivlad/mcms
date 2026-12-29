@@ -1,6 +1,6 @@
 # mCMS — current status
 
-Last reviewed: **2026-12-26**, branch `main`. Core version in `src/Core/Version.php`: **0.1.12**.
+Last reviewed: **2026-12-30**, branch `main`. Core version in `src/Core/Version.php`: **0.1.12**.
 
 This describes the current source tree, **not necessarily the exact contents of the
 latest published release ZIP/image**. For released artifacts and their changes see
@@ -41,8 +41,9 @@ Historical work checkpoints are preserved in
 ## Verification
 
 - `.github/workflows/ci.yml`: Composer validation, PHP lint, PHPUnit, UI/script
-  checks, route/bootstrap checks, Docker image builds, and Compose/security
-  contract validations for development, Portainer and ready-image deployment stacks.
+  checks, route/bootstrap checks, Docker image builds with Trivy vulnerability
+  scans of the final app/web images, and Compose/security contract validations
+  for development, Portainer and ready-image deployment stacks.
 - `.github/workflows/clean-install.yml`: end-to-end clean Docker installation,
   module and browser-facing workflows, backups and recovery smoke tests.
 - CI status must be read **live** from [GitHub Actions](https://github.com/mirivlad/mcms/actions);

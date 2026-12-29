@@ -15,7 +15,7 @@
 | `updater` | `ghcr.io/mirivlad/mcms-app:<tag>` (тот же образ, что и `app`) |
 | `web` | `ghcr.io/mirivlad/mcms-web:<tag>` |
 | `db` | `${MCMS_DB_IMAGE:-mariadb:11.4}` |
-| `mail` | закреплённый по digest `boky/postfix:5.1.0` |
+| `mail` | закреплённый по digest `boky/postfix:5.2.1` |
 
 Стабильные релизы публикуют неизменяемый тег версии `vX.Y.Z`, а также
 перемещаемые теги `stable` и `latest`. Теги `latest` и `stable` публикуются

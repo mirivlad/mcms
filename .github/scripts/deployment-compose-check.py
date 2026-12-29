@@ -29,7 +29,10 @@ assert services['updater']['depends_on']['app']['condition'] == 'service_started
 assert 'app' in json.dumps(services['web']['depends_on'])
 assert 'healthcheck' in services['db']
 assert services['db']['image'].startswith('mariadb:11.4'), services['db'].get('image')
-assert services['mail']['image'].startswith('boky/postfix:5.1.0@sha256:')
+assert services['mail']['image'].startswith('boky/postfix:5.2.1@sha256:')
+# Postfix 5.2 defaults to rspamd; keep OpenDKIM until the rspamd DKIM key
+# volume migration is planned so existing /etc/opendkim/keys stays persistent.
+assert services['mail']['environment'].get('DKIM_BACKEND') == 'opendkim'
 
 app_env = services['app']['environment']
 expected_app = {
