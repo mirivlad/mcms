@@ -42,8 +42,14 @@ Historical work checkpoints are preserved in
 
 - `.github/workflows/ci.yml`: Composer validation, PHP lint, PHPUnit, UI/script
   checks, route/bootstrap checks, Docker image builds with Trivy vulnerability
-  scans of the final app/web images, and Compose/security contract validations
-  for development, Portainer and ready-image deployment stacks.
+  scans of the final app/web images, release workflow contract validation, and
+  Compose/security contract validations for development, Portainer and
+  ready-image deployment stacks.
+- `.github/workflows/publish-release.yml` and `release-images.yml`: build the
+  release app/web candidates once, gate fixable CRITICAL/HIGH findings with
+  Trivy before publishing any `vX.Y.Z`/`stable`/`latest` tag, publish only the
+  scanned image IDs, and retain full Trivy reports as CI artifacts even when
+  the gate fails.
 - `.github/workflows/clean-install.yml`: end-to-end clean Docker installation,
   module and browser-facing workflows, backups and recovery smoke tests.
 - CI status must be read **live** from [GitHub Actions](https://github.com/mirivlad/mcms/actions);

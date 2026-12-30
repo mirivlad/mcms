@@ -159,9 +159,56 @@ had zero vulnerabilities in both scans.
   scan them with Trivy `v0.77.0` (`scanners: vuln`, `severity: CRITICAL,HIGH`,
   `ignore-unfixed: true`, `exit-code: 1`). Fixable critical/high findings fail
   CI; unfixed findings are the documented exceptions above and remain visible
-  in full reports.
+  in full reports. CI also runs `release-workflow-check.py` as a regression
+  guard for the release workflow contract.
+- `.github/workflows/publish-release.yml` and
+  `.github/workflows/release-images.yml`: both release paths build app/web
+  candidate images once with `push: false` and `load: true`, run the shared
+  `.github/scripts/release-images.py gate` helper, and only then publish the
+  exact scanned image IDs with `release-images.py publish`. Full Trivy JSON
+  reports for both images (without `--ignore-unfixed`, all severities) are
+  uploaded with `actions/upload-artifact@v4` (`trivy-full-reports`,
+  `if: always()`) even when the gate fails.
+- `.github/scripts/release-workflow-check.py`: static contract check that both
+  release workflows keep build-before-scan-before-publish order, no
+  `push: true` build steps, `if: always()` report uploads and the checked
+  publish helper.
 - `docs/guide/en/arcane.md`, `docs/guide/ru/arcane.md`: pinned Postfix version
-  updated; `docs/STATUS.md` reflects the new CI scan.
+  updated; `docs/STATUS.md` reflects the new CI and release workflow scans.
+
+### Release publication gates
+
+Both release workflows use the same fail-closed sequence:
+
+1. Build `mcms-release-app:candidate` and `mcms-release-web:candidate` locally
+   (`push: false`, `load: true`); the images are not published yet.
+2. `release-images.py gate` records both exact image IDs, scans those IDs with
+   Trivy `v0.77.0` and writes complete JSON reports
+   (`trivy-reports/mcms-app-full.json`, `trivy-reports/mcms-web-full.json`)
+   without `--ignore-unfixed`. It then checks fixable `CRITICAL`/`HIGH`
+   findings (`FixedVersion` present) for both images. A finding, missing/malformed
+   report, or Trivy invocation error returns non-zero.
+3. `Upload full Trivy reports` runs with `if: always()` so the full reports and
+   `release-images.json` metadata are retained as CI artifacts even when the
+   gate fails.
+4. Only after the gate succeeds does `release-images.py publish` run. It
+   refuses to publish unless metadata says both images passed cleanly and the
+   current candidate image IDs still equal the recorded scanned IDs (preflight
+   for both images before the first push). It tags the exact image ID for
+   `vX.Y.Z`, `stable`, and `latest`, verifies each tag resolves to that ID,
+   pushes, and requires the same registry manifest digest for every tag of
+   each image. Version tags for both images are pushed first, then `stable`
+   and `latest`.
+5. The `mcms-images-ready.json` release asset is uploaded only after publish
+   succeeds. No `docker/build-push-action` step uses `push: true` in either
+   release workflow, so no image is rebuilt after scanning.
+
+In `publish-release.yml` the existing `release` job (GitHub release notes/assets)
+remains before the `images` job per the repository workflow structure; all
+Docker release tags (`:vX.Y.Z`, `:stable`, `:latest`) are published only by the
+gated images job. In `release-images.yml` (triggered by a published release)
+the single images job applies the same gate before pushing any tag. A scanner
+or gate failure blocks both images' release tags in both paths.
 
 ## Compatibility and verification performed
 
@@ -186,6 +233,29 @@ had zero vulnerabilities in both scans.
 - Compose validation for all four stack files, storage-contract checks and
   deployment-compose check passed; Portainer forced-pull dry-run skipped the
   build-only services as expected.
+- Release workflow verification (local, no GHCR push and no release):
+  - `release-workflow-check.py` passed for both release workflows;
+    `actionlint` v1.7.12 passed on `ci.yml`, `publish-release.yml` and
+    `release-images.yml`.
+  - Positive gate on locally built app/web candidates: both images passed with
+    0 fixable CRITICAL/HIGH and full JSON reports were written (app full report
+    includes 7 critical / 293 high unfixed findings, confirming reports are not
+    truncated by `--ignore-unfixed`).
+  - Negative gate: substituting the pre-patch production web image produced 9
+    fixable HIGH findings, exit code 1, full reports for both images, and
+    metadata `gate_passed: false`; the publish helper refused to push and the
+    local registry catalog remained empty.
+  - Scanner error: forcing Trivy failure or a malformed/empty JSON report
+    returned exit code 1, `gate_passed: false`, and blocked publication.
+  - Identity negative test: repointing the web candidate tag after the scan
+    made `publish` fail before any push (candidate ID mismatch).
+  - Positive publish to a disposable loopback registry (`registry:2` on
+    `127.0.0.1:15123`): both images published to version, `stable`, and
+    `latest` from the recorded scanned IDs; all three tags per image had
+    identical manifest digests, and the registry manifest `config.digest`
+    for every tag matched the scanned local image ID. Both workflow tag
+    expressions (`github.ref_name` and `github.event.release.tag_name`) are
+    wired to the same tested helper.
 
 ## Remaining limitations
 

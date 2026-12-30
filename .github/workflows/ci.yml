@@ -33,6 +33,8 @@ jobs:
         run: python3 .github/scripts/html-source-editor-smoke.py
       - name: Validate extension catalog
         run: php spark mcms:catalog:validate
+      - name: Check release workflow image security gates
+        run: python3 .github/scripts/release-workflow-check.py
       - name: Run Core unit tests
         run: composer test
       - name: Verify Spark bootstrap and routes
