@@ -2,8 +2,9 @@
 
 Scope: mCMS `app`/`web` images built from `main` (`aa0173d`, release 0.1.12
 images of 2026-12-26), plus a separate review of the pinned `boky/postfix` and
-MariaDB images used by the Compose deployment stacks. The audit does not
-change production systems or publish a release.
+MariaDB images used by the Compose deployment stacks. The fixes and release
+gates described here are included in patch release 0.1.13. The audit does not
+change production systems or publish a release by itself.
 
 ## Method
 

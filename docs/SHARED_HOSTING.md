@@ -1,4 +1,4 @@
-# Shared-hosting distribution — mCMS 0.1.12
+# Shared-hosting distribution — mCMS 0.1.13
 
 mCMS supports conventional Apache/PHP/MySQL hosting **without** Docker,
 Portainer, SSH, Composer or a PHP CLI for the **site owner**. Docker remains

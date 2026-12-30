@@ -10,6 +10,12 @@ for detailed engineering history see
 Changes on `main` after the last release are not part of the already published
 tagged release until the next release is cut.
 
+## [0.1.13] — 2026-12-30
+
+- Docker image security audit fixes: PHP 8.4.29 application runtime, upgraded web Alpine packages, and pinned Postfix 5.2.1 with OpenDKIM compatibility mode.
+- CI and release workflows gate fixable CRITICAL/HIGH image findings with Trivy before publishing; full reports are retained as artifacts.
+- See [release notes](docs/RELEASE_0.1.13.md) for upgrade instructions.
+
 ## [0.1.12] — 2026-12-26
 
 - User administration and drag-and-drop ordering improvements.
@@ -38,7 +44,8 @@ installers and recovery) are preserved in the
 [GitHub Releases](https://github.com/mirivlad/mcms/releases) for exact
 versioned artifacts rather than treating checkpoints as release notes.
 
-[Unreleased]: https://github.com/mirivlad/mcms/compare/v0.1.12...main
+[Unreleased]: https://github.com/mirivlad/mcms/compare/v0.1.13...main
 [0.1.10]: https://github.com/mirivlad/mcms/releases/tag/v0.1.10
+[0.1.13]: https://github.com/mirivlad/mcms/releases/tag/v0.1.13
 [0.1.12]: https://github.com/mirivlad/mcms/releases/tag/v0.1.12
 [0.1.11]: https://github.com/mirivlad/mcms/releases/tag/v0.1.11
