@@ -15,7 +15,7 @@ Compose deployments that should not build source code on every server.
 | `updater` | `ghcr.io/mirivlad/mcms-app:<tag>` (same image as `app`) |
 | `web` | `ghcr.io/mirivlad/mcms-web:<tag>` |
 | `db` | `${MCMS_DB_IMAGE:-mariadb:11.4}` |
-| `mail` | pinned `boky/postfix:5.1.0` digest |
+| `mail` | pinned `boky/postfix:5.2.1` digest |
 
 Stable releases publish the immutable version tag `vX.Y.Z` plus the moving tags
 `stable` and `latest`. `latest` and `stable` are published **only for stable
